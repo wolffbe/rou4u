@@ -2,11 +2,9 @@
 
 A roulette game for Android with location-based mini games.
 
-Rou4U was written in autumn 2016 by a team of five students as a case study
-(*Fallstudie*, 3rd semester, business informatics) at the Baden-Wuerttemberg
-Cooperative State University (DHBW) Stuttgart and handed in on 9 November
-2016. This repository holds the app's code and images, updated just enough to
-build and run with current Android tooling.
+> **This is a slightly improved version of the original app** from the case study
+> *Fallstudie Rou4U* (3rd semester, business informatics, DHBW Stuttgart, handed in on
+> 9 November 2016), written by a team of five students.
 
 > The game is played with virtual coins only. No real money is involved.
 
