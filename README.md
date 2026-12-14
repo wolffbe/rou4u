@@ -3,7 +3,7 @@
 A roulette game for Android with location-based mini games.
 
 > **This is a slightly improved version of the original app** from the case study
-> *Fallstudie Rou4U* (3rd semester, business informatics, DHBW Stuttgart, handed in on
+> *Fallstudie Systemanalyse* (3rd semester, business informatics, DHBW Stuttgart, handed in on
 > 9 November 2016), written by a team of five students.
 
 > The game is played with virtual coins only. No real money is involved.
