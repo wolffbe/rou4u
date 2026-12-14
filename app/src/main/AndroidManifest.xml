@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+
+    <uses-feature
+        android:glEsVersion="0x00020000"
+        android:required="true" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/logo"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".launch"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/FullscreenTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".main"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".help"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".scoreboard"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".coin_map"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".coin_map_g1_high_low"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".coin_map_g2_red_black"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".coin_map_g3_suits"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".coin_map_pokerstop"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".settings"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".game"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".game_roulette_table"
+            android:screenOrientation="portrait" />
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+    </application>
+
+</manifest>

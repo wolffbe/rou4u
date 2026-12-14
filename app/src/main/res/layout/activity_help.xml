@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg__main_bg1"
+    tools:context=".main">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        tools:ignore="UselessParent">
+
+        <TextView
+            android:id="@+id/help_title"
+            android:layout_width="wrap_content"
+            android:layout_height="124dp"
+            android:layout_gravity="top|center_horizontal"
+            android:gravity="center"
+            android:text="Help"
+            android:textAppearance="?android:attr/textAppearanceLarge"
+            android:textSize="50sp"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+
+        <Button
+            android:id="@+id/help_button_back"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|bottom"
+            android:text="BACK"
+            android:textSize="30sp"
+            tools:ignore="HardcodedText" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="499dp"
+            android:layout_gravity="bottom"
+            android:paddingBottom="50dp"
+            >
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="444dp">
+                <TextView
+                    android:text="TextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:id="@+id/textView3"
+                    android:textAlignment="center"
+                    android:textSize="18sp"
+                    android:textAppearance="?android:attr/textAppearanceLarge"/>
+            </ScrollView>
+        </FrameLayout>
+
+    </FrameLayout>
+
+</RelativeLayout>

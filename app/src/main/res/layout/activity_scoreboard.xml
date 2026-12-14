@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg__main_bg1"
+    tools:context=".main">
+
+    <TextView
+        android:id="@+id/scoreboard_textview_title"
+        android:layout_width="wrap_content"
+        android:layout_height="124dp"
+        android:layout_gravity="top|center_horizontal"
+        android:gravity="center"
+        android:text="Scoreboard"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:textSize="50sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true" />
+
+    <Button
+        android:id="@+id/scoreboard_button_back"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|bottom"
+        android:text="BACK"
+        android:textSize="30dp"
+        android:layout_alignParentBottom="true" />
+
+    <ListView
+        android:id="@+id/scoreboard_listview_scores"
+        android:layout_width="match_parent"
+        android:layout_height="325dp"
+        android:layout_gravity="center"
+        android:alpha="100"
+        android:textSize="30sp"
+        android:layout_alignParentStart="true"
+        android:layout_below="@+id/scoreboard_textview_title"
+        android:layout_above="@+id/scoreboard_button_back"
+        android:clickable="false" />
+
+</RelativeLayout>

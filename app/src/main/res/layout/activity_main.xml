@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg__main_bg"
+    tools:context="main">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/main_button_play"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="PLAY"
+                android:textSize="30dp" />
+
+            <Button
+                android:id="@+id/main_button_coin_map"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="COIN MAP"
+                android:textSize="30dp" />
+
+            <Button
+                android:id="@+id/main_button_scoreboard"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="SCOREBOARD"
+                android:textSize="30dp" />
+
+            <Button
+                android:id="@+id/main_button_help"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:onClick="main_to_help"
+                android:text="HELP"
+                android:textSize="30dp" />
+
+            <Button
+                android:id="@+id/main_button_settings"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:onClick="main_to_settings"
+                android:text="SETTINGS"
+                android:textSize="30dp" />
+
+            <Button
+                android:id="@+id/main_button_exit"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:onClick="main_to_help"
+                android:text="EXIT"
+                android:textSize="30dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/main_textview_title"
+            android:layout_width="wrap_content"
+            android:layout_height="124dp"
+            android:layout_gravity="top|center_horizontal"
+            android:gravity="center"
+            android:text="Main Menu"
+            android:textAppearance="?android:attr/textAppearanceLarge"
+            android:textSize="50dp"
+            android:textStyle="bold" />
+
+    </FrameLayout>
+
+    <TextView
+        android:text="Coins: "
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/main_textview_coins"
+        android:gravity="bottom"
+        android:layout_marginBottom="37dp"
+        android:textSize="30sp"
+        android:textAlignment="center"
+        android:textColor="#000000"
+        android:textStyle="bold"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentStart="true" />
+
+</RelativeLayout>
+
+<!--
+Quellen:
+https://stackoverflow.com/questions/5186786/textview-bold-via-xml-file
+https://androidsbs.blogspot.de/2013/11/androidalpha-set-opacitytransparency-of.html
+-->

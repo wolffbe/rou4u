@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    tools:context="wolffbe.rou4u.coin_map_g3_suits"
+    android:id="@+id/g3_relative_layout">
+
+    <TextView
+        android:id="@+id/g3_textview_title"
+        android:text="Suits"
+        android:textSize="50dp"
+        android:textStyle="bold"
+        android:gravity="center"
+
+        android:layout_width="wrap_content"
+        android:layout_height="124dp"
+        android:layout_gravity="top|center_horizontal"
+        android:textAppearance="?android:attr/textAppearanceLarge"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true" />
+
+    <Button
+        android:id="@+id/g3_button_cash_and_back"
+        android:text="Cash and Back"
+        android:textSize="30dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentLeft="true"/>
+
+    <TextView
+        android:id="@+id/g3_textview_win"
+        android:text="Win: 000"
+        android:textSize="30dp"
+        android:textAlignment="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.AppCompat.Button"
+        android:layout_above="@+id/g3_button_cash_and_back"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true" />
+
+    <Button
+        android:text="Diamonds"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/g3_button_diamonds"
+        android:layout_above="@+id/g3_textview_win"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true" />
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/g3_button_clubs"
+        android:text="Clubs"
+        android:layout_alignBaseline="@+id/g3_button_diamonds"
+        android:layout_alignBottom="@+id/g3_button_diamonds"
+        android:layout_toRightOf="@+id/g3_button_diamonds"
+        android:layout_toEndOf="@+id/g3_button_diamonds" />
+
+    <Button
+        android:text="Spades"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/g3_button_spades"
+        android:layout_above="@+id/g3_textview_win"
+        android:layout_toLeftOf="@+id/g3_button_hearts"
+        android:layout_toStartOf="@+id/g3_button_hearts" />
+
+    <Button
+        android:text="Hearts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/g3_button_hearts"
+        android:layout_alignBaseline="@+id/g3_button_spades"
+        android:layout_alignBottom="@+id/g3_button_spades"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true" />
+
+    <ImageView
+        android:id="@+id/g3_imageview_card"
+        android:src="@drawable/cards__back"
+
+        android:layout_width="600px"
+        android:layout_height="600px"
+        android:layout_above="@+id/g3_button_diamonds"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true"
+        android:layout_below="@+id/g3_textview_title" />
+</RelativeLayout>

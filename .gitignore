@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+/captures
+.externalNativeBuild
+.cxx/
+
+# Machine-specific config (SDK path, Google Maps API key)
+/local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# Kotlin compiler sessions
+.kotlin/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Signing
+*.jks
+*.keystore

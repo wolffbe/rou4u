@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_game_roulette_table"
+    android:background="@drawable/game__roulette_table"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="wolffbe.rou4u.game_roulette_table">
+
+    <ImageButton
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:src="@drawable/game__zehn"
+        android:id="@+id/game_roulette_table_button_zehn"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentStart="true"
+        android:layout_alignTop="@+id/game_roulette_table_button_confirm"
+        android:onClick="betrag10" />
+
+    <ImageButton
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:src="@drawable/game__zweihundertfuenfzig"
+        android:id="@+id/game_roulette_table_zweihundertfuenfzig"
+        android:layout_toEndOf="@+id/game_roulette_table_button_hundert"
+        android:layout_alignTop="@+id/game_roulette_table_button_hundert"
+        android:layout_alignParentBottom="true"
+        android:onClick="betrag250" />
+
+    <ImageButton
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:src="@drawable/game__fuenfhundert"
+        android:id="@+id/game_roulette_table_button_fuenfhundert"
+        android:layout_toEndOf="@+id/game_roulette_table_zweihundertfuenfzig"
+        android:layout_alignTop="@+id/game_roulette_table_zweihundertfuenfzig"
+        android:layout_alignParentBottom="true"
+        android:onClick="betrag500" />
+
+    <ImageButton
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:src="@drawable/game__fuenfzig"
+        android:id="@+id/game_roulette_table_button_fuenfzig"
+        android:layout_toEndOf="@+id/game_roulette_table_button_zehn"
+        android:layout_alignParentBottom="true"
+        android:layout_alignTop="@+id/game_roulette_table_button_zehn"
+        android:onClick="betrag50" />
+
+    <ImageButton
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:src="@drawable/game__hundert"
+        android:id="@+id/game_roulette_table_button_hundert"
+        android:layout_toEndOf="@+id/game_roulette_table_button_fuenfzig"
+        android:layout_alignParentBottom="true"
+        android:layout_alignTop="@+id/game_roulette_table_button_fuenfzig"
+        android:onClick="betrag100" />
+
+    <Button
+        android:text="Confirm Field 1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignStart="@+id/game_roulette_table_button_back"
+        android:id="@+id/game_roulette_table_button_confirm"
+        android:onClick="confirm" />
+
+    <TextView
+        android:text=""
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/game_roulette_table_textview_x"
+        android:layout_above="@+id/game_roulette_table_button_confirm"
+        android:layout_alignStart="@+id/game_roulette_table_button_confirm"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="108dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/game_roulette_table_textview_y"
+        android:layout_above="@+id/game_roulette_table_textview_x"
+        android:layout_alignStart="@+id/game_roulette_table_button_back"
+        android:layout_marginBottom="81dp" />
+
+    <Button
+        android:text="to the table"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/game_roulette_table_button_back"
+        android:onClick="befuelleActivityGame"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true" />
+
+</RelativeLayout>
