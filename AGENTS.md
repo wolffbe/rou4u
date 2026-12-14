@@ -10,8 +10,8 @@ student project from 2016. In 2026 it was ported to build and run with
 current Android tooling, with the game itself left as it was. Keep changes
 small and in the style of the 2016 code unless the owner asks for more.
 
-The GitHub repository is archived and its history is one commit on purpose.
-Ask the owner before adding commits, rewriting history or unarchiving it.
+The GitHub repository is archived. Ask the owner before adding commits,
+rewriting history or unarchiving it.
 
 ## Layout
 
@@ -34,13 +34,12 @@ Ask the owner before adding commits, rewriting history or unarchiving it.
 ## Building
 
 * JDK 17 (Android Studio's bundled `jbr` works), then `gradlew assembleDebug`.
-  Gradle 9.9.4, Android Gradle Plugin 9.4.1, `compileSdk` 37, `minSdk` 24
-  (what the current Maps SDK needs).
+  Gradle 9.9.4, Android Gradle Plugin 9.4.1, `compileSdk` 37, `minSdk` 24.
 * `targetSdk` stays at 34. From 35 on Android draws apps edge to edge, and
   the 2016 layouts would end up under the status and navigation bars.
-* The Maps API key comes from `MAPS_API_KEY` in `local.properties`, which
-  git ignores, through `manifestPlaceholders`. Without it the app builds,
-  but the Coin Map shows no map.
+* The Coin Map is osmdroid (OpenStreetMap), no API key. osmdroid needs a
+  User-Agent (the package name) and keeps its tile cache in the app's cache
+  folder; both are set in `coin_map.onCreate` before `setContentView`.
 * `gradlew testDebugUnitTest` runs the only unit test, the template
   `ExampleUnitTest`.
 * `gradlew lintDebug` fails with 6 errors that date from 2016 and do no
@@ -55,6 +54,19 @@ Ask the owner before adding commits, rewriting history or unarchiving it.
 
 ## Things that look wrong but are deliberate
 
+* **Pokerstops** are numbered by their place in `coin_map.pokerstops` (1 to
+  12); the number picks the background in `m_u_v.setPokerstopBackground`
+  (stops without their own image get the menu background) and, through
+  `m_u_v.getPokerstopSpiel`, which games a stop offers. Stops 6 (DHBW
+  Rotebühlplatz), 11 (Netto Rotebühlplatz) and 12 (Enchilada) are a few
+  minutes apart and offer one game each on purpose. Append new stops at
+  the end so the numbers stay.
+* **The map cannot be dragged or zoomed** on purpose (as in 2016): the
+  touch listener drops `ACTION_MOVE`. Players walk to stops.
+* **No Toasts and no Coin Map lock.** The 2016 pop-up messages and the
+  five-minute lock after a Pokerstop were removed at the owner's request;
+  do not bring them back. The one cheat left is tapping the settings
+  title for 100 coins (`settings.java`).
 * **Pokerstops 8 to 10** stand at the Eiffel Tower, the Statue of Liberty
   and the Sydney Opera House. In 2016 they were at private addresses and
   were moved for privacy. Do not move them back and do not add places that
@@ -89,7 +101,7 @@ Ask the owner before adding commits, rewriting history or unarchiving it.
 
 ## Running and testing on a device
 
-* The Coin Map needs Google Play services and location. Grant location
+* The Coin Map needs location and internet; the menu's location dialog needs Google Play services. To put the emulator next to the three city-centre stops: `adb emu geo fix 9.1730 48.7740` (longitude first). Grant location
   without the dialog:
   `adb shell pm grant wolffbe.rou4u android.permission.ACCESS_FINE_LOCATION`
   (and `ACCESS_COARSE_LOCATION`). When location accuracy is off, the menu

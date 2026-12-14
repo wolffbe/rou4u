@@ -8,7 +8,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import static wolffbe.rou4u.game_roulette_table.b1;
 import static wolffbe.rou4u.game_roulette_table.b2;
@@ -224,8 +223,6 @@ public class game extends Activity {
                     if (game_roulette_table.zahl.equals("100")) {
 
                         //dann wird ein Popup angezeigt "Please set your bet first"
-                        Toast.makeText(game.this, "Please set your bet first!",
-                                Toast.LENGTH_SHORT).show();
                         //Abbruchbedingung: wenn nichts gewählt wurde kann auch nicht gedreht werden
 
                         //andernfalls
@@ -388,8 +385,6 @@ public class game extends Activity {
                     }
                 } else {
                     //wenn die Coinzahl - Einsatz < 0 wäre kommt eine Meldung dass das Guthaben nicht ausreicht
-                    Toast.makeText(game.this, "Your amount of Coins is too low, please choose less Coins",
-                            Toast.LENGTH_SHORT).show();
                 }
                 //
             }

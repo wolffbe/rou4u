@@ -21,7 +21,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.common.api.ResolvableApiException;
@@ -87,25 +86,14 @@ public class main extends Activity {
         });
 
         //Nach Betätigen des Buttons "main_to_coin_map" wird geprüft, ob die Coin Map geöffnet werden darf.
-        //Ist dies der Fall, wird die Klasse "coin_map" geöffnet.
-        //Ist dies nicht der Fall wird die Zeit augegeben, bis dies möglich ist.
 
         final Button main_to_coin_map = (Button) findViewById(R.id.main_button_coin_map);
         main_to_coin_map.setOnClickListener(new View.OnClickListener() {
 
             public void onClick(View view) {
 
-                if(m_u_v.isLockon(getApplicationContext())==false){
-                    Intent act2 = new Intent(view.getContext(), coin_map.class);
-                    startActivity(act2);
-                }
-                else{
-                    if(m_u_v.getDiffSeconds()>=0) {
-                        Toast.makeText(main.this, "Coin Map locked for " + m_u_v.getTimeUntilUnlock(),
-                                Toast.LENGTH_SHORT).show();
-                    }
-                }
-
+                Intent act2 = new Intent(view.getContext(), coin_map.class);
+                startActivity(act2);
             }
         });
 
@@ -348,7 +336,6 @@ public class main extends Activity {
                         showSettingDialog();
 
                 } else {
-                    Toast.makeText(main.this, "Location Permission denied.", Toast.LENGTH_SHORT).show();
                     // permission denied, boo! Disable the
                     // functionality that depends on this permission.
                 }

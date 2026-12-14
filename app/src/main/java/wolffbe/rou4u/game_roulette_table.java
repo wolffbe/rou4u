@@ -9,7 +9,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 public class game_roulette_table extends Activity {
 
@@ -246,8 +245,6 @@ public class game_roulette_table extends Activity {
                 b2 = 0;
 
 //und es kommt eine Ausgabe dass das Guthaben nicht ausreicht
-                Toast.makeText(game_roulette_table.this, "Your amount of Coins is too low, please choose less Coins",
-                        Toast.LENGTH_SHORT).show();
 
                 //Classe Game wird geöffnet
                 Intent act2 = new Intent(view.getContext(), game.class);
@@ -258,8 +255,6 @@ public class game_roulette_table extends Activity {
                 finish();
             }
         } catch (Exception e) {
-            Toast.makeText(game_roulette_table.this, "Please first choose your amount, then the numbers",
-                    Toast.LENGTH_SHORT).show();
             //Textausgabe bei Fehlermeldung oder Error
         }
 
@@ -273,8 +268,6 @@ public class game_roulette_table extends Activity {
             zahl = x;
             Feld1 = y;
             //Feld beinhaltet auch Passe, MAnque.... so dass auch dies in der Ausgabe erscheint
-            Toast.makeText(game_roulette_table.this, b1 + " Coins for " + Feld1,
-                    Toast.LENGTH_SHORT).show();
             //Ausgabe in einem Textfeld, wenn nur eine Zahl angegeben wird: *Betrag* Coins auf y
             ;
         }
@@ -283,15 +276,9 @@ public class game_roulette_table extends Activity {
             //wird zahl2 auf übergebenen Wert x, und Feld2 auf übergebenen Wert y gesetzt
             zahl2 = x;
             Feld2 = y;
-            Toast.makeText(game_roulette_table.this, b1 + " Coins for " + Feld1 + "\n" + b2 + " Coins for " + Feld2,
-                    Toast.LENGTH_LONG).show();
-            Toast.makeText(game_roulette_table.this, "You placed your amount on 2 Fields. Please visit the table to spin the weel now",
-                    Toast.LENGTH_LONG).show();
             //Ausgabe in einem Textfeld, wenn 2 Zahlen angegeben werden in Form von *Betrag* Coins auf y
         } else {
             //andernfalls kommt eine Meldung dass 2 unterschiedliche Felder gewählt werden sollen
-            Toast.makeText(game_roulette_table.this, "Please choose two individual fields!",
-                    Toast.LENGTH_SHORT).show();
         }
         //nach erstem klicken auf den "confirm Field 1"-Button wird dieser in "confirm Field 2" umbenannt
         confirm = (Button) findViewById(R.id.game_roulette_table_button_confirm);

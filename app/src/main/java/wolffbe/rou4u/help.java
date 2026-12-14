@@ -11,7 +11,6 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 //Die Klasse "help" beinhaltet die Logik hinter der Activity "activity_help.xml".
 
@@ -32,10 +31,6 @@ public class help extends Activity {
 
         setContentView(R.layout.activity_help);
 
-        //Toasts ermöglichen einfache Text-Pop-Ups auf dem Bildschirm.
-
-        Toast.makeText(help.this,"HINT: Scroll down to find out more about the games features.",
-                Toast.LENGTH_SHORT).show();
 
         //Der Help-Text wird mittels HTML in das Objekt geschrieben.
 
@@ -73,16 +68,6 @@ public class help extends Activity {
                 "    <h1>CREDITS</h1>\n" +
                 "    <p>This application was created by a team of five students as part of a case study which took place during their dual studies at the  Baden-Wuerttemberg Cooperative State University Stuttgart. (November 2016)</p>" +
                 "    </center>"));
-
-        //(Cheat) Nach Betätigen des Textfelds "cheat" kann die Coin Map wieder aufgerufen werden
-
-        final TextView cheat = (TextView) findViewById(R.id.help_title);
-        cheat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                m_u_v.unlockLock();
-            }
-        });
 
         //--------------------Buttons------------------------//
 

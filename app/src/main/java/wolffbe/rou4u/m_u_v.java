@@ -8,12 +8,9 @@ import android.util.Log;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Random;
 
 import static android.content.Context.MODE_PRIVATE;
-import static java.lang.Long.valueOf;
 
 //Diese Klasse beinhaltet globale Variablen und Funktionen.
 //SharedPreferences sorgen dafür, dass Variablen persistent gespeichert werden können.
@@ -24,23 +21,12 @@ public class m_u_v {
 
     private static int cachedpokerstop;
 
-    private static SimpleDateFormat format = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
-
-    private static String s_currenttime;
-    private static long s_unlocktimesec;
-    private static long s_unlocktimemin;
-    private static long diffSeconds;
-    private static long diffMinutes;
-    private static boolean lockon = false;
-
     private static int currentcoins;
 
     private static String cardset;
     private static int cardnumber;
     private static boolean g_lock;
     private static int cachedcoins;
-
-    private static boolean cheatLock = false;
 
     //Check First Start
 
@@ -97,6 +83,19 @@ public class m_u_v {
 
     public static void setCachedpokerstop(int pokerstop) {
         m_u_v.cachedpokerstop = pokerstop;
+    }
+
+    //Die Pokerstops DHBW Rotebühlplatz (6), Netto Rotebühlplatz (11) und Enchilada (12)
+    //liegen nur wenige Minuten zu Fuß auseinander. Jeder bietet nur eines der drei Spiele an:
+    //1 = High/Low, 2 = Red/Black, 3 = Suits. 0 bedeutet: alle drei Spiele.
+
+    public static int getPokerstopSpiel() {
+        switch (getCachedpokerstop()) {
+            case 6: return 3;
+            case 11: return 1;
+            case 12: return 2;
+            default: return 0;
+        }
     }
 
     public static void setPokerstopBackground(RelativeLayout layout){
@@ -196,79 +195,6 @@ public class m_u_v {
     public static String getHighestAmountCorrectSuits(Context context){
         SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
         return sharedPreferences.getString("HighestAmountCorrectSuits", "");
-    }
-
-    //Lock (für Coin Map)
-
-        //Getter und Setter für die Zeitsperre
-
-    public static void setLock(Context context){
-        setTimeLocked(context, format.format(new Date()));
-        lockon = true;
-    }
-
-    public static void setTimeLocked(Context context, String value){
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString("TimeLocked", value);
-        editor.commit();
-    }
-
-    public static String getTimeLocked(Context context){
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
-        return sharedPreferences.getString("TimeLocked", "");
-    }
-
-        //"isLockon()" prüft, ob die Coin Map verfügbar ist oder nicht
-
-    public static boolean isLockon(Context context){
-        s_currenttime = format.format(new Date());
-
-        Date d1 = null;
-        Date d2 = null;
-
-        try {
-            d1 = format.parse(getTimeLocked(context));
-            d2 = format.parse(s_currenttime);
-
-            long diff = d2.getTime() - d1.getTime();
-
-            //Setzen der Minuten und Sekunden bis Coin Map verfügbar
-            diffSeconds = 59 - diff / 1000 % 60;
-            diffMinutes = 4 - diff / (60 * 1000) % 60;
-
-            s_unlocktimemin = valueOf(diffMinutes);
-            s_unlocktimesec = valueOf(diffSeconds);
-
-            if(diffMinutes>=0&&diffSeconds>-2.5){
-                lockon = true;
-            }
-            else{
-                lockon = false;
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        if(cheatLock==true){
-            lockon=false;
-            cheatLock=false;
-        }
-
-        return lockon;
-    }
-
-    public static void unlockLock(){
-        cheatLock = true;
-    }
-
-    public static String getTimeUntilUnlock(){
-        return Long.toString(s_unlocktimemin) + " minutes and " + Long.toString(s_unlocktimesec) + " seconds!";
-    }
-
-    public static long getDiffSeconds(){
-        return diffSeconds;
     }
 
     //Minigames

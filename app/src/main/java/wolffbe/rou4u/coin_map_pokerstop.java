@@ -8,7 +8,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.RelativeLayout;
-import android.widget.Toast;
 
 //Die Klasse "coin_map_pokerstop" beinhaltet die Logik hinter der Activity "activity_coin_map_pokerstop.xml".
 
@@ -34,10 +33,6 @@ public class coin_map_pokerstop extends FragmentActivity {
         RelativeLayout layout =(RelativeLayout)findViewById(R.id.coin_map_pokerstop_relative_layout);
         m_u_v.setPokerstopBackground(layout);
 
-        //Toasts ermöglichen einfache Text-Pop-Ups auf dem Bildschirm.
-
-        Toast.makeText(coin_map_pokerstop.this,"Only one game can be chosen. There is no going back! :)",
-                Toast.LENGTH_LONG).show();
 
         //--------------------Buttons------------------------//
 
@@ -78,32 +73,28 @@ public class coin_map_pokerstop extends FragmentActivity {
             }
         });
 
+        //Manche Pokerstops bieten nur ein Spiel an; die anderen Buttons werden dann ausgeblendet.
+
+        int spiel = m_u_v.getPokerstopSpiel();
+        if (spiel != 0) {
+            coin_map_pokerstop_to_g1.setVisibility(spiel == 1 ? View.VISIBLE : View.GONE);
+            coin_map_pokerstop_to_g2.setVisibility(spiel == 2 ? View.VISIBLE : View.GONE);
+            coin_map_pokerstop_to_g3.setVisibility(spiel == 3 ? View.VISIBLE : View.GONE);
+        }
+
         //Nach Betätigen des Buttons "coin_map_pokerstop_to_main" wird die Klasse "main" geöffnet.
-        //Jedoch wird vorher vorher davor gewarnt, dass die Coin Map für 5 Minuten gesperrt wird.
 
         final Button coin_map_pokerstop_to_main = (Button) findViewById(R.id.coin_map_pokerstop_button_back);
         coin_map_pokerstop_to_main.setOnClickListener(new View.OnClickListener() {
 
-            int i = 2;
             @Override
             public void onClick(View view) {
-                if(i==1) {
-                    m_u_v.setLock(getApplicationContext());
-
-                    Intent act2 = new Intent(view.getContext(), main.class);
-                    //Kehrt zur vorhandenen Activity "main" zurück, statt eine weitere Kopie zu öffnen;
-                    //sonst wächst der Back-Stack (samt Hintergrundbildern) mit jedem Wechsel weiter.
-                    act2.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                    startActivity(act2);
-                    Toast.makeText(coin_map_pokerstop.this,"Coin Map locked!",
-                            Toast.LENGTH_SHORT).show();
-                    finish();
-                }
-                if(i==2){
-                    Toast.makeText(coin_map_pokerstop.this,"Coin Map will be locked for 5 minutes! Click again to confirm!",
-                            Toast.LENGTH_SHORT).show();
-                    i--;
-                }
+                Intent act2 = new Intent(view.getContext(), main.class);
+                //Kehrt zur vorhandenen Activity "main" zurück, statt eine weitere Kopie zu öffnen;
+                //sonst wächst der Back-Stack (samt Hintergrundbildern) mit jedem Wechsel weiter.
+                act2.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(act2);
+                finish();
             }
         });
     }

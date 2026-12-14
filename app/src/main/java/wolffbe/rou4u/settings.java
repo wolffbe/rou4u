@@ -8,7 +8,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 //Die Klasse "settings" beinhaltet die Logik hinter der Activity "activity_settings.xml".
 
@@ -32,7 +31,7 @@ public class settings extends Activity {
         //--------------------Buttons------------------------//
 
         //Nach Betätigen des Buttons "reset_all" werden alle Highscores und Kontostände
-        //zurückgesetzt sowie entsprechende Toasts ausgegeben.
+        //zurückgesetzt.
 
         final Button reset_all = (Button) findViewById(R.id.settings_button_resetall);
         reset_all.setOnClickListener(new View.OnClickListener() {
@@ -50,12 +49,8 @@ public class settings extends Activity {
                     m_u_v.setHighestAmountCorrectRedBlack(getApplicationContext(), "0");
                     m_u_v.setHighestAmountCorrectSuits(getApplicationContext(), "0");
 
-                    Toast.makeText(settings.this, "Reset Status: Done!",
-                            Toast.LENGTH_SHORT).show();
                 }
                 if (i == 2) {
-                    Toast.makeText(settings.this, "WARNING: ALL HIGHSCORES WILL BE RESET!",
-                            Toast.LENGTH_SHORT).show();
                     i--;
                 }
             }

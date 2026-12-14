@@ -10,7 +10,6 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 //Die Klasse "coin_map_g1_high_low" beinhaltet die Logik hinter der Activity "activity_coin_map_g1_high_low.xml".
 
@@ -37,10 +36,6 @@ public class coin_map_g1_high_low extends Activity {
         RelativeLayout layout = (RelativeLayout)findViewById(R.id.g1_relative_layout);
         m_u_v.setPokerstopBackground(layout);
 
-        //Toasts ermöglichen einfache Text-Pop-Ups auf dem Bildschirm.
-
-        Toast.makeText(coin_map_g1_high_low.this,"Higher or lower, there are only two options! Which one will it be?",
-                Toast.LENGTH_SHORT).show();
 
         //Im Folgenden werden nun inital einige Parameter gesetzt. Dazu gehören:
         //das Kartenset, die Kartennumme und die Karte.
@@ -86,14 +81,10 @@ public class coin_map_g1_high_low extends Activity {
                     int newcardnumber = m_u_v.getCardnumber();
 
                     if(newcardnumber>=oldcardnumber){
-                        Toast.makeText(coin_map_g1_high_low.this,"WIN! +100.",
-                                Toast.LENGTH_SHORT).show();
                         m_u_v.setSessionWin(100,getApplicationContext());
                         win.setText("WIN: " + m_u_v.getCachedCoins(getApplicationContext()));
                     }
                     else{
-                        Toast.makeText(coin_map_g1_high_low.this, "LOSE! Please click 'CASH AND BACK'.",
-                                Toast.LENGTH_SHORT).show();
                         m_u_v.setMinigameLock(true);
                         m_u_v.setSessionWin(0);
                         m_u_v.setSessionWin(0, getApplicationContext());
@@ -107,8 +98,6 @@ public class coin_map_g1_high_low extends Activity {
                         card.setImageResource(R.drawable.cards__back);
                         i--;
                     }
-                    Toast.makeText(coin_map_g1_high_low.this, "You've lost! Please click 'CASH AND BACK'.",
-                            Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -137,13 +126,9 @@ public class coin_map_g1_high_low extends Activity {
                     int newcardnumber = m_u_v.getCardnumber();
 
                     if(newcardnumber<=oldcardnumber){
-                        Toast.makeText(coin_map_g1_high_low.this, "WIN! +100.",
-                                Toast.LENGTH_SHORT).show();
                         m_u_v.setSessionWin(100, getApplicationContext());
                         win.setText("WIN: " + m_u_v.getCachedCoins(getApplicationContext()));
                     } else {
-                        Toast.makeText(coin_map_g1_high_low.this, "LOSE! Please click 'CASH AND BACK'.",
-                                Toast.LENGTH_SHORT).show();
                         m_u_v.setMinigameLock(true);
                         m_u_v.setSessionWin(0);
                         m_u_v.setSessionWin(0, getApplicationContext());
@@ -157,15 +142,13 @@ public class coin_map_g1_high_low extends Activity {
                         card.setImageResource(R.drawable.cards__back);
                         i--;
                     }
-                    Toast.makeText(coin_map_g1_high_low.this, "You've lost! Please click 'CASH AND BACK'.",
-                            Toast.LENGTH_SHORT).show();
                 }
             }
         });
 
         //Nach Betätigen des Buttons "high_low_to_main" wird der Gewinn mit dem Highscore verglichen und ggf. überschrieben.
-        //Weiterhin wird die Sperre der Coin Map aktiviert und der Gewinn des Minigames gutgeschrieben.
-        //Abschließend wird die Klasse "main.class" geöffnet und ein Toast ausgegeben.
+        //Weiterhin wird der Gewinn des Minigames gutgeschrieben.
+        //Abschließend wird die Klasse "main.class" geöffnet.
 
         final Button high_low_to_main = (Button) findViewById(R.id.g1_button_cash_and_back);
         high_low_to_main.setOnClickListener(new View.OnClickListener() {
@@ -177,7 +160,6 @@ public class coin_map_g1_high_low extends Activity {
                     m_u_v.setHighestAmountCorrectHighLow(getApplicationContext(),Integer.toString(Integer.parseInt(m_u_v.getCachedCoins(getApplicationContext()))/100));
                 }
 
-                m_u_v.setLock(getApplicationContext());
                 m_u_v.setWinFinal(getApplicationContext());
 
                 Intent act2 = new Intent(view.getContext(), main.class);
@@ -185,8 +167,6 @@ public class coin_map_g1_high_low extends Activity {
                 //sonst wächst der Back-Stack (samt Hintergrundbildern) mit jedem Wechsel weiter.
                 act2.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(act2);
-                Toast.makeText(coin_map_g1_high_low.this,"Coin Map locked!",
-                        Toast.LENGTH_SHORT).show();
                 finish();
             }
         });

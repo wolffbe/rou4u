@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.Toast;
 
 //Die Klasse "launch" beinhaltet die Logik hinter der Activity "activity_launch.xml".
 
@@ -51,10 +50,6 @@ public class launch extends Activity {
         };
         welcomeThread.start();
 
-        //Toasts ermöglichen einfache Text-Pop-Ups auf dem Bildschirm.
-
-        Toast.makeText(launch.this, "Gamble responsibly and in moderation. Do not consider gambling as a way of earning money, and only play with money that you can afford to lose.",
-                Toast.LENGTH_LONG).show();
 
     }
 }

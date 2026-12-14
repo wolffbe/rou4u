@@ -15,16 +15,20 @@ A roulette game for Android with location-based mini games.
   even/odd, on red/black, or on manque (1–12) / passe (13–24). A correct
   number pays 1:24, the other bets 1:2.
 * **Coin Map.** When the coins run out, more can be earned by walking: a
-  Google Map shows *Pokerstops*, most of them in Stuttgart (Mercedes-Benz
+  map shows *Pokerstops*, most of them in Stuttgart (Mercedes-Benz
   Museum, TV tower, Schlossplatz, ...). At a Pokerstop one of
-  three card mini games can be played for coins. After leaving a Pokerstop
-  the map is locked for five minutes.
+  three card mini games can be played for coins. Three stops in the city
+  centre, a few minutes' walk apart, offer one game each: DHBW
+  Rotebühlplatz (Suits), the Netto at Rotebühlplatz (High/Low) and the
+  Enchilada restaurant (Red/Black).
 * **Mini games.** *High/Low* (is the next card higher or lower?),
   *Red/Black* (guess the colour) and *Suits* (guess the suit), in rising
   order of difficulty.
 * **Scoreboard** with the player's records (roulette turns, most coins owned,
   most correct guesses in each mini game), **Settings** to reset them, and a
   **Help** screen with the rules.
+* **Cheat.** Tapping the "Settings" title on the settings screen adds 100
+  coins, as often as you like.
 
 ## Screenshots
 
@@ -58,7 +62,7 @@ Requirements:
   (`C:\Program Files\Android\Android Studio\jbr` on Windows).
 * Android SDK with platform 37 (`compileSdk`).
 * A device or emulator with Android 7.0 (API 24) or newer and Google Play
-  services, which the Coin Map needs.
+  services, which the menu's "switch on location" dialog uses.
 
 **Android Studio:** open this folder and run the `app` configuration.
 
@@ -78,43 +82,49 @@ this folder (Android Studio writes it on first open):
 sdk.dir=C\:\\Users\\<you>\\AppData\\Local\\Android\\Sdk
 ```
 
-### Google Maps API key
+### Map
 
-The Coin Map uses the Maps SDK for Android, which needs an API key. The key
-is not part of the repository. Google's guide
-[Get an API key](https://developers.google.com/maps/documentation/android-sdk/get-api-key)
-shows how to create one in the Google Cloud console; the key needs the Maps
-SDK for Android enabled. Add it to `local.properties`:
-
-```properties
-MAPS_API_KEY=AIza...
-```
-
-The build puts it into the manifest. Without a valid key the app still
-builds, but the Coin Map has no map tiles.
+The Coin Map uses [osmdroid](https://github.com/osmdroid/osmdroid) with
+map tiles from [OpenStreetMap](https://www.openstreetmap.org/copyright). It
+needs no API key, only an internet connection.
 
 ## Changes from the 2016 original
 
-The game itself is unchanged, apart from where three Pokerstops are and the
-help screen's credits, which no longer name the team. To build with current
+The game itself is unchanged, apart from the Pokerstops (three moved, two
+added, three with one game each), the Coin Map lock and the pop-up
+messages, which are gone, and the help screen's credits, which no longer
+name the team. To build with current
 tools and run on current Android versions, the following was updated:
 
 * Build: Gradle 2.14.1 → 9.9.4, Android Gradle Plugin 2.2.2 → 9.4.1,
   `compileSdk` 24 → 37, `targetSdk` 24 → 34, `minSdk` 14 → 24.
 * The Java package and application ID are now `wolffbe.rou4u`.
 * Libraries: Android Support Library → AndroidX; the all-in-one
-  `play-services` 9.8.0 → `play-services-maps` and `play-services-location`.
+  `play-services` 9.8.0 → `play-services-location`.
+* Map: Google Maps, which needs an API key, → OpenStreetMap through
+  osmdroid, which needs none. As in 2016 the map cannot be moved or zoomed:
+  the button at the top right jumps to the player's location, and only the
+  Pokerstops nearby are in view. It opens on central Stuttgart and
+  jumps to the player once the location is known.
+* Pokerstops: the Netto at Rotebühlplatz and the Enchilada restaurant were
+  added next to DHBW Rotebühlplatz. These three offer one game each, so
+  playing all three games means walking between them.
+* Coin Map lock: in 2016 the map was locked for five minutes after leaving a
+  Pokerstop (tapping the "Help" title lifted it). The lock and that cheat are
+  gone; the map can be opened at any time.
+* Pop-up messages: the short messages at the bottom of the screen (tips,
+  "WIN! +100.", "Coin Map locked!", the gambling warning on start and so on)
+  are gone.
 * `main`: the "switch on location" dialog uses `SettingsClient` in place of
   `GoogleApiClient` / `SettingsApi`, which no longer exist. Fine and coarse
   location are requested together, as Android 12 and newer require.
 * `coin_map`: the "my location" layer is switched on only after the location
-  permission check, since it throws without the permission. Three Pokerstops
+  permission check, since it threw without the permission. Three Pokerstops
   that were at private addresses now stand at unrelated landmarks (Eiffel
   Tower, Statue of Liberty, Sydney Opera House), with backgrounds made from
   photos on Wikimedia Commons (see Credits).
 * Manifest: the launcher activity is marked `exported`, the reference to the
-  old Maps v1 library is gone, and the Maps API key comes from
-  `local.properties` instead of being written into the file. The unused
+  old Maps v1 library and the Maps API key are gone. The unused
   `google_maps_api.xml` template files are gone.
 * Memory: going back to the menu or to the roulette screen now returns to the
   screen that is already open (`FLAG_ACTIVITY_CLEAR_TOP`) instead of opening
@@ -163,6 +173,12 @@ lightened copy of a photo from Wikimedia Commons:
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The
   background made from it (`bg__coin_map_pokerstop_10_bg.jpg`) is under the
   same licence.
+
+### Map
+
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright)
+contributors, shown with [osmdroid](https://github.com/osmdroid/osmdroid)
+(Apache 2.0).
 
 ### Code and documentation
 
